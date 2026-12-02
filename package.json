@@ -1,0 +1,19 @@
+{
+  "name": "techos",
+  "version": "2.0.0",
+  "description": "Sistema de gestão de clientes, equipamentos e ordens de serviço TechOS",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
