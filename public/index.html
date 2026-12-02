@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechOS — Gestão de Ordens de Serviço</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ECRÃ DE LOGIN / REGISTO -->
+  <section id="auth-screen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand">
+        <h1>TechOS</h1>
+        <p>Gestão de Assistência Técnica & Ordens de Serviço</p>
+      </div>
+
+      <div class="tabs">
+        <button id="tab-login" class="tab active" onclick="alternarAbaAuth('login')">Entrar</button>
+        <button id="tab-register" class="tab" onclick="alternarAbaAuth('register')">Registar</button>
+      </div>
+
+      <form id="form-login">
+        <label>E-mail</label>
+        <input type="email" id="login-email" placeholder="tecnico@techos.com" required />
+        <label>Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••••" required />
+        <button type="submit" class="btn-primary">Aceder ao Sistema</button>
+      </form>
+
+      <form id="form-register" class="hidden">
+        <label>Nome Completo</label>
+        <input type="text" id="reg-nome" placeholder="Samuel Felipe" required />
+        <label>E-mail</label>
+        <input type="email" id="reg-email" placeholder="samuel@techos.com" required />
+        <label>Senha</label>
+        <input type="password" id="reg-senha" placeholder="Crie uma senha" required />
+        <label>Perfil</label>
+        <select id="reg-perfil">
+          <option value="tecnico">Técnico</option>
+          <option value="gestor">Gestor</option>
+        </select>
+        <button type="submit" class="btn-primary">Criar Conta</button>
+      </form>
+
+      <p id="auth-msg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="app-screen" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>TechOS</h2>
+        <span id="user-badge">Utilizador</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard" onclick="navegar('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-section="os" onclick="navegar('os')">Ordens de Serviço</button>
+        <button class="nav-btn" data-section="clientes" onclick="navegar('clientes')">Clientes</button>
+        <button class="nav-btn" data-section="equipamentos" onclick="navegar('equipamentos')">Equipamentos</button>
+        <button class="nav-btn" data-section="relatorios" onclick="navegar('relatorios')">Relatórios</button>
+      </nav>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </aside>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="view">
+        <h2>Visão Geral</h2>
+        <div class="cards-grid">
+          <div class="stat-card">
+            <span>Total de Clientes</span>
+            <strong id="kpi-clientes">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Equipamentos</span>
+            <strong id="kpi-equipamentos">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>OS Abertas / Em Andamento</span>
+            <strong id="kpi-os-abertas">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>OS Concluídas</span>
+            <strong id="kpi-os-concluidas">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDENS DE SERVIÇO -->
+      <section id="sec-os" class="view hidden">
+        <h2>Ordens de Serviço</h2>
+        <form id="form-os" class="grid-form">
+          <select id="os-cliente" required>
+            <option value="">Selecione o Cliente</option>
+          </select>
+          <select id="os-equipamento" required>
+            <option value="">Selecione o Equipamento</option>
+          </select>
+          <select id="os-tecnico">
+            <option value="">Técnico Responsável (Opcional)</option>
+          </select>
+          <input type="text" id="os-descricao" placeholder="Descrição do problema relatado" required />
+          <button type="submit" class="btn-primary">Abrir OS</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#OS</th>
+              <th>Cliente</th>
+              <th>Equipamento</th>
+              <th>Problema</th>
+              <th>Técnico</th>
+              <th>Estado</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-os"></tbody>
+        </table>
+      </section>
+
+      <!-- CLIENTES -->
+      <section id="sec-clientes" class="view hidden">
+        <h2>Clientes</h2>
+        <form id="form-cliente" class="grid-form">
+          <input type="text" id="cli-nome" placeholder="Nome / Denominação" required />
+          <input type="text" id="cli-cpf" placeholder="CPF / CNPJ / Documento" required />
+          <input type="text" id="cli-telefone" placeholder="Telefone / Telemóvel" />
+          <input type="email" id="cli-email" placeholder="E-mail" />
+          <button type="submit" class="btn-primary">Registar Cliente</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Documento</th>
+              <th>Telefone</th>
+              <th>E-mail</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-clientes"></tbody>
+        </table>
+      </section>
+
+      <!-- EQUIPAMENTOS -->
+      <section id="sec-equipamentos" class="view hidden">
+        <h2>Equipamentos</h2>
+        <form id="form-equipamento" class="grid-form">
+          <select id="eq-cliente" required>
+            <option value="">Proprietário (Cliente)</option>
+          </select>
+          <input type="text" id="eq-tipo" placeholder="Tipo (Ex.: Portátil, Impressora)" required />
+          <input type="text" id="eq-modelo" placeholder="Marca / Modelo" required />
+          <input type="text" id="eq-serie" placeholder="Número de Série" />
+          <button type="submit" class="btn-primary">Guardar Equipamento</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Tipo</th>
+              <th>Marca / Modelo</th>
+              <th>Nº Série</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-equipamentos"></tbody>
+        </table>
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section id="sec-relatorios" class="view hidden">
+        <h2>Relatórios de Atendimento</h2>
+        <form id="form-filtro" class="grid-form">
+          <select id="filtro-status">
+            <option value="">Todos os Estados</option>
+            <option value="aberta">Aberta</option>
+            <option value="em_andamento">Em Andamento</option>
+            <option value="aguardando_peca">Aguardando Peça</option>
+            <option value="concluida">Concluída</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+          <select id="filtro-tecnico">
+            <option value="">Todos os Técnicos</option>
+          </select>
+          <input type="date" id="filtro-inicio" />
+          <input type="date" id="filtro-fim" />
+          <button type="submit" class="btn-primary">Filtrar</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#OS</th>
+              <th>Data</th>
+              <th>Cliente</th>
+              <th>Equipamento</th>
+              <th>Técnico</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-relatorios"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

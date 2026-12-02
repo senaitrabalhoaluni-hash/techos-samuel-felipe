@@ -1,32 +1,28 @@
-# TechOS — Gestão de Ordens de Serviço
+# TechOS — Sistema de Gestão de Ordens de Serviço
 
-## Informações do Projeto
+Aplicação web full-stack para gestão de **clientes**, **equipamentos** e **ordens de serviço (OS)** em assistências técnicas, cobrindo autenticação de utilizadores, registo de ativos, abertura e atualização de estados de OS e consulta de relatórios.
 
-- **Projeto:** TechOS
-- **Empresa fictícia:** TechServices
-- **Aluno:** Samuel Felipe
-- **Curso:** Técnico em Desenvolvimento de Sistemas
-- **Instituição:** SENAI Belo Jardim
-- **Docente:** Ryan Oliveira
+## Stack Tecnológica
+- **Frontend:** HTML5, CSS3 e JavaScript (`public/index.html`, `public/style.css`, `public/app.js`)
+- **Backend:** Node.js + Express (API RESTful na porta `3000`)
+- **Base de Dados:** MySQL (`techos_db`)
+- **Autenticação e Segurança:** JWT (`jsonwebtoken`) e hash de senhas (`bcryptjs`)
+- **Documentação da API:** Swagger UI (`/api-docs`)
 
-## Sobre o Projeto
-
-O TechOS é um sistema de gestão de ordens de serviço desenvolvido com o objetivo de organizar e facilitar o gerenciamento de atendimentos, clientes, equipamentos e serviços técnicos.
-
-## Objetivo
-
-Desenvolver uma aplicação que permita registrar, acompanhar e gerenciar ordens de serviço de maneira organizada e eficiente.
-
-## Tecnologias
-
-- HTML5
-- CSS3
-- JavaScript
-- Node.js
-- PHP
-- MySQL
-- Git e GitHub
-
-## Status
-
-Projeto em desenvolvimento.
+## Estrutura do Repositório
+```text
+techos-samuel-felipe/
+├── database/
+│   ├── schema.sql        # Estrutura das tabelas do banco techos_db
+│   └── seed.sql          # Dados iniciais de demonstração
+├── docs/                 # Arquitetura, RNFs, histórias de utilizador e dossiê final
+├── public/               # Interface web da aplicação
+├── src/
+│   ├── config/db.js      # Pool de ligação ao MySQL
+│   ├── middlewares/      # Validação de token JWT
+│   ├── routes/           # Rotas de autenticação, clientes, equipamentos e OS
+│   ├── swagger.js        # Configuração OpenAPI / Swagger
+│   └── server.js         # Entrada do servidor Express
+├── .env                  # Variáveis de ambiente locais (não versionado)
+├── .gitignore            # Ficheiros e pastas ignorados pelo Git
+└── package.json
